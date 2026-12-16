@@ -1,0 +1,33 @@
+import Foundation
+func pt(_ x:Double,_ y:Double)->XY { XY(x:x,y:y) }
+let legs=[Leg(path:[pt(0,0),pt(0,100)],instruction:"Start"),Leg(path:[pt(0,100),pt(200,100)],instruction:"Rẽ phải vào Lê Lợi"),Leg(path:[pt(200,100),pt(200,200)],instruction:"Turn left onto Pine")]
+var g=Guidance(legs:legs,seconds:240,destination:"Đích")
+let a=g.update(pt(1,10),walking:true)
+precondition(a.m==90 && a.turn=="right" && a.road=="Lê Lợi" && a.left==390)
+precondition(g.update(pt(70,60),walking:true).turn=="off")
+let b=g.update(pt(12,101),walking:true)
+precondition(b.turn=="left" && b.m==188 && b.road=="Pine")
+precondition(g.update(pt(170,99),walking:true).m==30)
+precondition(g.update(pt(200,120),walking:true).turn=="straight")
+precondition(g.update(pt(200,199),walking:true).turn=="finish")
+precondition(Guidance.arrow("Đi tiếp",delta:270)=="left")
+precondition(Guidance.arrow("Tiếp tục",delta:35)=="slightRight")
+precondition(Guidance.arrow("Đi qua vòng xuyến",delta:90)=="round")
+let fp=Data(repeating:17,count:32)
+var item=PBWriter();item.string(1,Interop.package);item.bytes(2,fp)
+var other=PBWriter();other.string(1,"other")
+var list=PBWriter();list.message(1,item);list.message(1,other)
+precondition(Interop.lookup(PBMessage(Interop.packet(0,1,list))!)==fp)
+let packet=try Interop.cue(fp,Cue.demo)
+let msg=PBMessage(packet)!
+precondition(msg.varints[2]==8 && msg.message(22)?.message(9)?.message(1)?.blobs[2]==fp)
+var ack=Interop.address(fp);ack.bytes(2,Data("{\"v\":1,\"ack\":42}".utf8))
+precondition(Interop.receipt(PBMessage(Interop.packet(9,9,ack))!,fp)==42)
+var wrapped=Interop.address(fp)
+wrapped.bytes(2,try JSONEncoder().encode("{\"v\":1,\"ack\":42}"))
+let wrappedPacket=PBMessage(Interop.packet(8,9,wrapped))!
+precondition(Interop.receipt(wrappedPacket,fp)==42)
+precondition(Interop.receipt(wrappedPacket,Data([42]))==nil)
+precondition(Interop.receipt(PBMessage(packet)!,fp)==nil)
+print("OK: projected distances, turns, off-route, finish, app discovery, cue, receipt.")
+print(packet.base64EncodedString())

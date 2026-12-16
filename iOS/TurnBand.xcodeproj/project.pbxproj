@@ -1,0 +1,231 @@
+// !$*UTF8*$!
+{
+  archiveVersion = 1;
+  classes = {
+  };
+  objectVersion = 56;
+  objects = {
+    000000000000000000000064 = {
+      isa = PBXFileReference;
+      lastKnownFileType = "sourcecode.swift";
+      path = "Band.swift";
+      sourceTree = "<group>";
+    };
+    0000000000000000000000C8 = {
+      isa = PBXBuildFile;
+      fileRef = 000000000000000000000064;
+    };
+    000000000000000000000065 = {
+      isa = PBXFileReference;
+      lastKnownFileType = "sourcecode.swift";
+      path = "Envelope.swift";
+      sourceTree = "<group>";
+    };
+    0000000000000000000000C9 = {
+      isa = PBXBuildFile;
+      fileRef = 000000000000000000000065;
+    };
+    000000000000000000000066 = {
+      isa = PBXFileReference;
+      lastKnownFileType = "sourcecode.swift";
+      path = "Guidance.swift";
+      sourceTree = "<group>";
+    };
+    0000000000000000000000CA = {
+      isa = PBXBuildFile;
+      fileRef = 000000000000000000000066;
+    };
+    000000000000000000000067 = {
+      isa = PBXFileReference;
+      lastKnownFileType = "sourcecode.swift";
+      path = "MiProtocol.swift";
+      sourceTree = "<group>";
+    };
+    0000000000000000000000CB = {
+      isa = PBXBuildFile;
+      fileRef = 000000000000000000000067;
+    };
+    000000000000000000000068 = {
+      isa = PBXFileReference;
+      lastKnownFileType = "sourcecode.swift";
+      path = "Navigation.swift";
+      sourceTree = "<group>";
+    };
+    0000000000000000000000CC = {
+      isa = PBXBuildFile;
+      fileRef = 000000000000000000000068;
+    };
+    000000000000000000000069 = {
+      isa = PBXFileReference;
+      lastKnownFileType = "sourcecode.swift";
+      path = "TurnBandApp.swift";
+      sourceTree = "<group>";
+    };
+    0000000000000000000000CD = {
+      isa = PBXBuildFile;
+      fileRef = 000000000000000000000069;
+    };
+    00000000000000000000006A = {
+      isa = PBXFileReference;
+      lastKnownFileType = "folder.assetcatalog";
+      path = "Assets.xcassets";
+      sourceTree = "<group>";
+    };
+    0000000000000000000000CE = {
+      isa = PBXBuildFile;
+      fileRef = 00000000000000000000006A;
+    };
+    00000000000000000000000A = {
+      isa = PBXFileReference;
+      explicitFileType = "wrapper.application";
+      path = "TurnBand.app";
+      sourceTree = "BUILT_PRODUCTS_DIR";
+      includeInIndex = 0;
+    };
+    000000000000000000000002 = {
+      isa = PBXGroup;
+      children = (000000000000000000000003, 000000000000000000000004, );
+      sourceTree = "<group>";
+    };
+    000000000000000000000003 = {
+      isa = PBXGroup;
+      children = (000000000000000000000064, 000000000000000000000065, 000000000000000000000066, 000000000000000000000067, 000000000000000000000068, 000000000000000000000069, 00000000000000000000006A, );
+      path = TurnBand;
+      sourceTree = "<group>";
+    };
+    000000000000000000000004 = {
+      isa = PBXGroup;
+      children = (00000000000000000000000A, );
+      name = Products;
+      sourceTree = "<group>";
+    };
+    000000000000000000000005 = {
+      isa = PBXSourcesBuildPhase;
+      files = (0000000000000000000000C8, 0000000000000000000000C9, 0000000000000000000000CA, 0000000000000000000000CB, 0000000000000000000000CC, 0000000000000000000000CD, );
+      buildActionMask = 2147483647;
+      runOnlyForDeploymentPostprocessing = 0;
+    };
+    000000000000000000000006 = {
+      isa = PBXFrameworksBuildPhase;
+      files = ();
+      buildActionMask = 2147483647;
+      runOnlyForDeploymentPostprocessing = 0;
+    };
+    000000000000000000000007 = {
+      isa = PBXResourcesBuildPhase;
+      files = (0000000000000000000000CE, );
+      buildActionMask = 2147483647;
+      runOnlyForDeploymentPostprocessing = 0;
+    };
+    000000000000000000000015 = {
+      isa = XCBuildConfiguration;
+      name = Debug;
+      buildSettings = {
+        SDKROOT = iphoneos;
+        IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+        SWIFT_VERSION = "5.0";
+        CLANG_ENABLE_MODULES = YES;
+        CLANG_ENABLE_OBJC_ARC = YES;
+        ENABLE_TESTABILITY = YES;
+        SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+        DEBUG_INFORMATION_FORMAT = dwarf;
+      };
+    };
+    000000000000000000000016 = {
+      isa = XCBuildConfiguration;
+      name = Release;
+      buildSettings = {
+        SDKROOT = iphoneos;
+        IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+        SWIFT_VERSION = "5.0";
+        CLANG_ENABLE_MODULES = YES;
+        CLANG_ENABLE_OBJC_ARC = YES;
+        ENABLE_TESTABILITY = NO;
+        SWIFT_OPTIMIZATION_LEVEL = "-O";
+        DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+      };
+    };
+    000000000000000000000014 = {
+      isa = XCConfigurationList;
+      buildConfigurations = (000000000000000000000015, 000000000000000000000016, );
+      defaultConfigurationName = Release;
+      defaultConfigurationIsVisible = 0;
+    };
+    00000000000000000000001F = {
+      isa = XCBuildConfiguration;
+      name = Debug;
+      buildSettings = {
+        PRODUCT_BUNDLE_IDENTIFIER = "com.troy.turnband.ios";
+        PRODUCT_NAME = TurnBand;
+        TARGETED_DEVICE_FAMILY = 1;
+        GENERATE_INFOPLIST_FILE = YES;
+        MARKETING_VERSION = "0.1.1";
+        CURRENT_PROJECT_VERSION = 2;
+        CODE_SIGN_STYLE = Automatic;
+        ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+        SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+        INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Gửi hướng rẽ từ iPhone tới ứng dụng TurnBand trên vòng của bạn.";
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Tìm đường, tính khoảng cách và cập nhật hướng rẽ khi bạn đang sử dụng TurnBand.";
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+        INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+        LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+      };
+    };
+    000000000000000000000020 = {
+      isa = XCBuildConfiguration;
+      name = Release;
+      buildSettings = {
+        PRODUCT_BUNDLE_IDENTIFIER = "com.troy.turnband.ios";
+        PRODUCT_NAME = TurnBand;
+        TARGETED_DEVICE_FAMILY = 1;
+        GENERATE_INFOPLIST_FILE = YES;
+        MARKETING_VERSION = "0.1.1";
+        CURRENT_PROJECT_VERSION = 2;
+        CODE_SIGN_STYLE = Automatic;
+        ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+        SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+        INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Gửi hướng rẽ từ iPhone tới ứng dụng TurnBand trên vòng của bạn.";
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Tìm đường, tính khoảng cách và cập nhật hướng rẽ khi bạn đang sử dụng TurnBand.";
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+        INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+        LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+      };
+    };
+    00000000000000000000001E = {
+      isa = XCConfigurationList;
+      buildConfigurations = (00000000000000000000001F, 000000000000000000000020, );
+      defaultConfigurationName = Release;
+      defaultConfigurationIsVisible = 0;
+    };
+    000000000000000000000008 = {
+      isa = PBXNativeTarget;
+      name = TurnBand;
+      buildConfigurationList = 00000000000000000000001E;
+      buildPhases = (000000000000000000000005, 000000000000000000000006, 000000000000000000000007, );
+      buildRules = ();
+      dependencies = ();
+      productName = TurnBand;
+      productReference = 00000000000000000000000A;
+      productType = "com.apple.product-type.application";
+    };
+    000000000000000000000001 = {
+      isa = PBXProject;
+      attributes = {
+        LastUpgradeCheck = 1600;
+      };
+      buildConfigurationList = 000000000000000000000014;
+      compatibilityVersion = "Xcode 14.0";
+      developmentRegion = vi;
+      hasScannedForEncodings = 0;
+      knownRegions = (vi, en, Base, );
+      mainGroup = 000000000000000000000002;
+      productRefGroup = 000000000000000000000004;
+      projectDirPath = "";
+      projectRoot = "";
+      targets = (000000000000000000000008, );
+    };
+  };
+  rootObject = 000000000000000000000001;
+}

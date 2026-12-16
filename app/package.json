@@ -1,0 +1,13 @@
+{
+  "name": "turn-band",
+  "version": "0.1.1",
+  "private": true,
+  "devDependencies": {
+    "@aiot-toolkit/jsc": "1.0.10",
+    "aiot-toolkit": "2.0.5"
+  },
+  "scripts": {
+    "key": "sh make-key.sh",
+    "build": "aiot release --enable-jsc"
+  }
+}

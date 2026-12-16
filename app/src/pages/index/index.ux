@@ -1,0 +1,169 @@
+<template>
+  <div class="page">
+    <div class="badge"><text class="tag">{{status}}</text></div>
+    <image class="arrow" src="{{icon}}"></image>
+    <div if="{{active}}" class="group">
+      <text class="big">{{distance}}</text>
+      <text class="action">{{dir}}</text>
+      <text class="road">{{road1}}</text>
+      <text class="road">{{road2}}</text>
+      <div class="line"></div>
+      <text class="summary">{{summary}}</text>
+    </div>
+    <div else class="group">
+      <text class="name">TurnBand</text>
+      <text class="state">{{hint}}</text>
+      <text class="muted">Mở TurnBand</text>
+      <text class="muted">trên iPhone</text>
+      <text class="version">v0.1.1</text>
+    </div>
+    <div class="button" onclick="tap"><text class="buttonText">{{button}}</text></div>
+  </div>
+</template>
+<script>
+import vibrator from '@system.vibrator'
+import interconnect from '@system.interconnect'
+import {parseCue, display, sample} from '../../common/nav.js'
+
+export default {
+  private: {
+    active:false, status:'SẴN SÀNG', hint:'Chờ chỉ dẫn', icon:'/common/wait.png',
+    distance:'',dir:'',road1:'',road2:'',summary:'',button:'Chạy thử'
+  },
+  onInit() {
+    this.receiptSeq=0
+    this.liveAt=0
+    this.demo=-1
+    this.timer=null
+    this.sound=true
+    this.buzzed=''
+    this.channel=null
+    var self=this
+    try {
+      var c=interconnect.instance()
+      this.channel=c
+      c.onmessage=function (e) { self.receive(e.data) }
+      c.onopen=function () { if(!self.active) self.hint='Đã kết nối' }
+      c.onclose=function () { if(self.liveAt) self.noSignal('Mất kết nối') }
+      c.onerror=function () { if(!self.active) self.hint='Kiểm tra kết nối' }
+    } catch(e) { this.hint='Chưa kết nối' }
+  },
+  onShow() {
+    var self=this
+    this.check()
+    if(this.timer==null) this.timer=setInterval(function(){self.check()},1000)
+  },
+  check() {
+    if(this.liveAt && Date.now()-this.liveAt>18000) this.noSignal('Mất tín hiệu')
+  },
+  noSignal(msg) {
+    var last=this.status
+    this.idle(msg,true)
+    if (last.indexOf('TEST ')===0) this.status=last
+  },
+  onHide() {
+    if(this.timer!=null) clearInterval(this.timer)
+    this.timer=null
+  },
+  onDestroy() {
+    this.receiptSeq++
+    this.onHide()
+    if(this.channel) {
+      try {
+        this.channel.onmessage=function(){}
+        this.channel.onopen=function(){}
+        this.channel.onclose=function(){}
+        this.channel.onerror=function(){}
+      } catch(e) {}
+    }
+    this.channel=null
+  },
+  idle(msg,warning) {
+    this.receiptSeq++
+    this.liveAt=0
+    this.demo=-1
+    this.active=false
+    this.status=warning?'TẠM DỪNG':'SẴN SÀNG'
+    this.hint=msg
+    this.icon=warning?'/common/warn.png':'/common/wait.png'
+    this.button='Chạy thử'
+    this.buzzed=''
+  },
+  receive(raw) {
+    var m=parseCue(raw)
+    if(!m) return
+    this.demo=-1
+    if(m.turn==='stop') this.idle('Đã kết thúc',false)
+    else if(m.turn==='lost') this.idle('GPS yếu',true)
+    else if(m.turn==='off') this.idle('Lệch tuyến',true)
+    else {
+      this.liveAt=Date.now()
+      this.renderCue(m)
+    }
+    var seq=++this.receiptSeq
+    if(!this.channel || typeof m.id!=='number') return
+    var self=this
+    var show=m.source==='test' && this.active
+    function mark(label) {
+      if(show && self.receiptSeq===seq) self.status='TEST '+label
+    }
+    mark('RX')
+    try {
+      this.channel.send({
+        data:{v:1,ack:m.id},
+        success:function(){mark('OK')},
+        fail:function(data,code){
+          var n=typeof code==='number'?code:(data && data.code)
+          mark(typeof n==='number' && n>=0 && n<10000?'E'+n:'ERR')
+        }
+      })
+    } catch(e) {mark('ERR')}
+  },
+  renderCue(m) {
+    var v=display(m)
+    this.status=this.demo>=0?'DEMO '+(this.demo+1)+'/7':(m.source==='gps'?'GPS':'TEST')
+    this.active=true
+    this.distance=v.distance
+    this.icon=v.icon
+    this.dir=v.dir
+    this.road1=v.road1
+    this.road2=v.road2
+    this.summary=v.summary
+    this.button=this.demo>=0?(this.demo===6?'Kết thúc':'Tiếp theo'):(this.sound?'Tắt rung':'Bật rung')
+    var id=m.source+'-'+m.step+'-'+m.turn
+    if((m.m<=40 || m.turn==='finish') && this.buzzed!==id) {
+      this.buzzed=id
+      if(this.sound) {try {vibrator.vibrate({mode:'short'})}catch(e){}}
+    }
+  },
+  tap() {
+    if(this.active && this.demo<0) {
+      this.sound=!this.sound
+      this.button=this.sound?'Tắt rung':'Bật rung'
+      return
+    }
+    if(this.demo>=6) {this.idle('Chờ chỉ dẫn',false);return}
+    this.receiptSeq++
+    this.demo++
+    this.renderCue(sample(this.demo))
+  }
+}
+</script>
+<style>
+.page { width:100%; height:100%; background-color:#000000; flex-direction:column; align-items:center; justify-content:center; }
+.badge { background-color:#0d2824; width:114px; height:28px; border-radius:14px; align-items:center; justify-content:center; }
+.tag { font-size:15px; color:#66efc3; }
+.arrow { width:112px; height:112px; margin-top:6px; }
+.group { width:192px; height:184px; flex-direction:column; align-items:center; justify-content:center; }
+.big { width:190px; height:55px; text-align:center; color:#ffffff; font-size:41px; }
+.action { height:36px; font-size:27px; color:#59f4c4; }
+.road { width:184px; height:25px; text-align:center; color:#f2f6f9; font-size:19px; lines:1; text-overflow:ellipsis; }
+.line { width:120px; height:2px; background-color:#223138; margin-top:8px; margin-bottom:5px; }
+.summary { height:27px; font-size:17px; color:#b4c4cc; }
+.name { height:48px; font-size:32px; color:#ffffff; }
+.state { height:37px; font-size:21px; color:#59f4c4; }
+.muted { height:25px; font-size:19px; color:#c5d1d7; }
+.version { height:25px; font-size:15px; color:#869ba5; margin-top:10px; }
+.button { width:138px; height:46px; border-radius:23px; margin-top:10px; background-color:#19272d; justify-content:center; align-items:center; }
+.buttonText { color:#f6ffff; font-size:19px; }
+</style>

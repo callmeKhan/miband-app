@@ -1,0 +1,12 @@
+node_modules/
+app/sign/
+app/dist/
+app/build/
+cli/native/build/
+.temp_app/
+.DS_Store
+xcuserdata/
+DerivedData/
+*.xcuserstate
+*.sqlite*
+.env
